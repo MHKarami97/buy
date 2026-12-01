@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { useChecklistStore } from '../stores/checklistStore'
+import AppIcon from './AppIcon.vue'
 
 var props = defineProps({
   scope: { type: String, default: 'main' }
@@ -49,11 +50,19 @@ function toggleNote(noteId) {
         <label
           v-for="note in pendingNotes"
           :key="note.id"
-          class="note-row flex items-center gap-3 rounded-xl border border-slate-100 dark:border-slate-700/60 bg-slate-50 dark:bg-slate-700/30 px-3 py-3 cursor-pointer"
+          class="group flex items-center gap-3 rounded-xl border border-slate-200/80 dark:border-slate-700/60 bg-slate-50/80 dark:bg-slate-700/30 px-3 py-2.5 min-h-[46px] cursor-pointer select-none transition-all duration-150 hover:border-brand-200 hover:bg-brand-50/30 dark:hover:border-slate-600 dark:hover:bg-slate-700/50"
         >
-          <input class="note-checkbox" type="checkbox" :checked="note.isChecked" @change="toggleNote(note.id)" />
+          <input
+            type="checkbox"
+            class="peer sr-only"
+            :checked="note.isChecked"
+            @change="toggleNote(note.id)"
+          />
+          <span
+            class="size-6 shrink-0 rounded-lg border-2 border-slate-300 dark:border-slate-500 bg-white dark:bg-slate-800/80 shadow-sm flex items-center justify-center text-white transition-all duration-150 group-hover:border-brand-400 dark:group-hover:border-brand-400 group-active:scale-90 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-400/50 peer-focus-visible:ring-offset-1 dark:peer-focus-visible:ring-offset-slate-800"
+            aria-hidden="true"
+          />
           <span class="flex-1 min-w-0 text-sm text-slate-700 dark:text-slate-200">{{ note.text }}</span>
-          <span class="text-xs text-slate-300 dark:text-slate-500" aria-hidden="true">✓</span>
         </label>
       </div>
       <p v-else class="rounded-xl border border-dashed border-slate-200 dark:border-slate-700 px-3 py-4 text-center text-xs text-slate-400">
@@ -74,55 +83,23 @@ function toggleNote(noteId) {
         <label
           v-for="note in completedNotes"
           :key="note.id"
-          class="note-row flex items-center gap-3 rounded-xl border border-slate-100 dark:border-slate-700/60 bg-slate-50/70 dark:bg-slate-700/20 px-3 py-3 cursor-pointer"
+          class="group flex items-center gap-3 rounded-xl border border-emerald-200/70 dark:border-emerald-800/40 bg-emerald-50/40 dark:bg-emerald-950/20 px-3 py-2.5 min-h-[46px] cursor-pointer select-none transition-all duration-150 hover:bg-emerald-50/70 dark:hover:bg-emerald-950/30"
         >
-          <input class="note-checkbox" type="checkbox" checked @change="toggleNote(note.id)" />
-          <span class="flex-1 min-w-0 text-sm text-slate-400 line-through">{{ note.text }}</span>
+          <input
+            type="checkbox"
+            class="peer sr-only"
+            :checked="note.isChecked"
+            @change="toggleNote(note.id)"
+          />
+          <span
+            class="size-6 shrink-0 rounded-lg border-2 border-emerald-500 bg-emerald-500 text-white shadow-sm shadow-emerald-500/20 flex items-center justify-center transition-all duration-150 group-active:scale-90 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-400/50 peer-focus-visible:ring-offset-1 dark:peer-focus-visible:ring-offset-slate-800"
+            aria-hidden="true"
+          >
+            <AppIcon name="check" :size="14" :stroke-width="2.8" class="animate-check-pop" />
+          </span>
+          <span class="flex-1 min-w-0 text-sm text-slate-400 dark:text-slate-500 line-through">{{ note.text }}</span>
         </label>
       </div>
     </div>
   </section>
 </template>
-
-<style scoped>
-.note-checkbox {
-  appearance: none;
-  width: 1.25rem;
-  height: 1.25rem;
-  flex: 0 0 auto;
-  border: 2px solid rgb(203 213 225);
-  border-radius: 0.45rem;
-  background: white;
-  display: grid;
-  place-content: center;
-  cursor: pointer;
-  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
-}
-
-.note-checkbox::before {
-  content: '✓';
-  color: white;
-  font-size: 0.8rem;
-  font-weight: 700;
-  transform: scale(0);
-  transition: transform 120ms ease;
-}
-
-.note-checkbox:checked {
-  border-color: rgb(16 185 129);
-  background: rgb(16 185 129);
-}
-
-.note-checkbox:checked::before {
-  transform: scale(1);
-}
-
-.note-checkbox:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px rgb(96 165 250 / 30%);
-}
-
-.note-row:has(.note-checkbox:checked) {
-  border-color: rgb(167 243 208);
-}
-</style>
